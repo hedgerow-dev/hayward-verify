@@ -29,7 +29,8 @@ A second workflow scans the model repos changed on the Hub in the last 6 hours, 
 8 shards, with the same locked-down containers. It signs and publishes nothing yet:
 it measures run time and the Hub's rate limits first. A flagged repo goes only into
 the encrypted review report. Past 20 repos in a run, an uploader's repos wait at the
-back of the queue, so one account cannot crowd out the rest.
+back of the queue, so one account cannot crowd out the rest. The dry run is paused
+and can be started by hand.
 
 ## The verdict log
 

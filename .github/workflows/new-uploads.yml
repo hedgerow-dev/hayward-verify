@@ -1,14 +1,11 @@
 name: New uploads (dry run)
 
-# Every 6 hours, scan the model repos changed on the Hub since the last run, in 8
-# shards. A dry run: nothing is signed or published. It measures how long a run takes
-# and whether the Hub's rate limits hold, before new uploads join the verdict log.
-# Flagged repos go only into the age-encrypted review report, as in the main scan.
+# Paused (manual runs only): this dry run signs and publishes nothing, and it used
+# most of the repository's runner minutes. When run manually, it scans the model
+# repos changed on the Hub over the last 6 hours, in 8 shards. Flagged repos go
+# only into the age-encrypted review report, as in the main scan.
 on:
-  schedule:
-    # 01:47, 07:47, ...: clear of the main scan at :17 every 6 hours, which shares
-    # the Hugging Face token and its rate limit.
-    - cron: "47 1-23/6 * * *"
+  workflow_dispatch:
 
 permissions: {}
 
